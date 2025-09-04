@@ -1,0 +1,26 @@
+name: Test workflow - hello
+
+on:
+  push:
+    branches: [ "dev" ]
+  pull_request:
+    branches: [ "dev" ]
+  workflow_dispatch:
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Say hello
+        run: |
+          echo "Це тестовий workflow"
+          echo "Я виконуюсь на гілці $GITHUB_REF"
+          date
+
+      - name: Show repo files
+        run: ls -la
+
